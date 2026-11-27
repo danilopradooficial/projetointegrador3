@@ -307,7 +307,7 @@ for (cq in names(perguntas)) {
   }
 }
 
-out_top5 <- file.path("05-julgamento", "csv", "07-lsa-top5.csv")
+out_top5 <- file.path("csv", "07-lsa-top5.csv")
 write.csv(do.call(rbind, linhas_top5), out_top5, row.names = FALSE, fileEncoding = "UTF-8")
 cat("\nTop-5 salvo em", out_top5, "\n\n")
 
@@ -316,9 +316,9 @@ cat("\nTop-5 salvo em", out_top5, "\n\n")
 ## ============================================================
 cat("=== PARTE C - MAP BM25 / LSA(k) / RRF ===\n")
 
-qrels <- read.csv(file.path("05-julgamento", "csv", "05-qrels.csv"),
+qrels <- read.csv(file.path("csv", "05-qrels.csv"),
                   stringsAsFactors = FALSE, fileEncoding = "UTF-8")
-need <- read.csv(file.path("05-julgamento", "csv", "05-necessidades.csv"),
+need <- read.csv(file.path("csv", "05-necessidades.csv"),
                  stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 
 limiar <- 2L
@@ -433,7 +433,7 @@ map_escolhido_te <- switch(modelo_escolhido,
 cat(sprintf("Modelo escolhido ('%s') no teste: MAP = %.3f\n",
             modelo_escolhido, map_escolhido_te))
 
-out_map <- file.path("05-julgamento", "csv", "07-lsa-map-por-k.csv")
+out_map <- file.path("csv", "07-lsa-map-por-k.csv")
 write.csv(do.call(rbind, linhas_map), out_map, row.names = FALSE, fileEncoding = "UTF-8")
 cat("MAP por k salvo em", out_map, "\n")
 
@@ -462,7 +462,7 @@ for (conj in list(list(nome = "dev", qs = dev), list(nome = "teste", qs = teste)
   }
 }
 tab_q <- do.call(rbind, linhas_q)
-out_q <- file.path("05-julgamento", "csv", "07-lsa-por-consulta.csv")
+out_q <- file.path("csv", "07-lsa-por-consulta.csv")
 write.csv(tab_q, out_q, row.names = FALSE, fileEncoding = "UTF-8")
 cat("Por consulta salvo em", out_q, "\n")
 cat("\nTabela (k escolhido =", lsa_k_escolhido, "):\n")

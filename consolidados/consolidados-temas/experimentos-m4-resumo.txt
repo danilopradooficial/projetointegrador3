@@ -1,0 +1,126 @@
+modelo=hibrido lsa_k=20 rrf_c=60 limiar=2
+N=122 | dev=q01,q03,q05,q06,q09,q10,q13 | teste=q04,q07,q11,q15
+===== INICIO EXPERIMENTOS TEMAS =====
+
+## TEMA1 proximidade
+MAP_dev_estagio1=0.3500
+escolha k=10 w=1 versao=ord MAP_dev=0.3663
+ajudou=q13 dAP=0.135 | atrapalhou=q05 dAP=-0.083
+top5_q13_antes=d1.66 d1.22 d1.15 d2.21 d1.72
+top5_q13_depois=d1.66 d2.21 d1.15 d1.72 d1.36
+texto_q13_1=d1.66 | O Complexo Portuário de Santos é composto pelo Porto Organizado de Santos, administrado pe...
+MAP_teste antes=0.4870 depois=0.4291 | nDCG antes=0.5793 depois=0.5585
+grade_ord_w3_k5=0.3659 livre_w3_k5=0.3659
+
+## TEMA2 frase_exata
+fracao_top10_com_frase=0.014 MAP_estagio1=0.3500
+escolha k=10 versao=trecho MAP_dev=0.3663
+ajudou=q13 dAP=0.135 | atrapalhou=q05 dAP=-0.083
+top5_q13_antes=d1.66 d1.22 d1.15 d2.21 d1.72
+top5_q13_depois=d1.66 d1.15 d2.21 d1.72 d1.36
+MAP_teste antes=0.4870 depois=0.4291
+grade frase k=3 MAP=0.3500
+grade frase k=5 MAP=0.3500
+grade frase k=10 MAP=0.3500
+grade trecho k=3 MAP=0.3580
+grade trecho k=5 MAP=0.3659
+grade trecho k=10 MAP=0.3663
+
+## TEMA3 cobertura
+k=0 MAP=0.3500 nDCG=0.5625
+k=3 MAP=0.3500 nDCG=0.5625
+k=5 MAP=0.3580 nDCG=0.5713
+k=10 MAP=0.3567 nDCG=0.5695
+n_termos_dev=q01=4 q03=5 q05=5 q06=5 q09=5 q10=5 q13=3
+escolha k=5 MAP_dev=0.3580
+casos_com_k=5 ajudou=q13 dAP=0.056 atrapalhou=q01 dAP=0.000
+top5_q13_antes=d1.66 d1.22 d1.15 d2.21 d1.72
+top5_q13_depois=d1.66 d2.21 d1.22 d1.15 d1.72
+teste_q04 antes=1.000 depois=0.500
+teste_q07 antes=0.125 depois=0.125
+teste_q11 antes=0.014 depois=0.014
+teste_q15 antes=0.810 depois=0.810
+MAP_teste antes=0.4870 depois=0.3620
+
+## TEMA4 custo_k
+k=0 MAP=0.3500 nDCG=0.5625 ms=0.57
+k=1 MAP=0.3500 nDCG=0.5625 ms=0.57
+k=2 MAP=0.3500 nDCG=0.5510 ms=0.86
+k=3 MAP=0.3580 nDCG=0.5598 ms=0.86
+k=5 MAP=0.3659 nDCG=0.5644 ms=0.86
+k=10 MAP=0.3629 nDCG=0.5556 ms=1.43
+k=20 MAP=0.3523 nDCG=0.5431 ms=3.14
+k=50 MAP=0.3396 nDCG=0.5303 ms=5.43
+k=100 MAP=0.3381 nDCG=0.5284 ms=10.29
+escolha k=5 MAP_dev=0.3659
+ajudou=q13 dAP=0.111 atrapalhou=q01 dAP=0.000
+MAP_teste antes=0.4870 depois=0.4592
+
+## TEMA5 mmr
+lambda=1.0 MAP=0.3500 nDCG=0.5625 red=0.6437
+lambda=0.9 MAP=0.3243 nDCG=0.5413 red=0.1643
+lambda=0.7 MAP=0.3174 nDCG=0.5384 red=0.1188
+lambda=0.5 MAP=0.3117 nDCG=0.5410 red=0.0996
+escolha lambda=1.0 MAP_dev=0.3500 red=0.6437
+ajudou=q01 dAP=0.000 atrapalhou=q01 dAP=0.000
+top5_q01_lam1=d1.1 d1.33 d2.6 d2.14 d3.2
+top5_q01_lam_esc=d1.1 d1.33 d2.6 d2.14 d3.2
+MAP_teste lam1=0.4870 lam_esc=0.4870
+
+## TEMA6 rocchio
+MAP estagio1=0.3500 prox_k10=0.3629 roc_topo_k10_m2=0.2893 roc_todo_m2=0.2978
+roc_topo m=1 MAP=0.3342
+roc_topo m=2 MAP=0.2893
+roc_topo m=3 MAP=0.3020
+escolha k=0 m=2 MAP_dev=0.3500
+ajudou=q10 dAP=0.000 atrapalhou=q05 dAP=-0.250
+top5_q10_antes=d1.34 d2.7 d1.38 d2.11 d2.3
+top5_q10_depois=d1.34 d2.7 d2.3 d1.38 d2.11
+termos_qm_q10=landlord lei oper mei port concorrencial feder institu
+MAP_teste antes=0.4870 depois=0.4870
+
+## TEMA7 combinar_escores
+MAP_estagio1=0.3500
+norm=minmax alfa=0.2 MAP=0.3128
+norm=zscore alfa=0.2 MAP=0.3217
+norm=minmax alfa=0.5 MAP=0.3274
+norm=zscore alfa=0.5 MAP=0.3274
+norm=minmax alfa=0.8 MAP=0.3480
+norm=zscore alfa=0.8 MAP=0.3242
+escolha norm=nenhum alfa=NA k=0 MAP_dev=0.3500
+ajudou=q01 dAP=0.000 atrapalhou=q01 dAP=0.000
+MAP_teste antes=0.4870 depois=0.4870
+nDCG_teste antes=0.5793 depois=0.5793
+
+## TEMA8 posicao_titulo
+MAP_estagio1=0.3500
+campo=inicio k=3 MAP=0.3500
+campo=titulo k=3 MAP=0.3143
+campo=ambos k=3 MAP=0.3262
+campo=inicio k=5 MAP=0.3858
+campo=titulo k=5 MAP=0.2888
+campo=ambos k=5 MAP=0.3483
+campo=inicio k=10 MAP=0.2726
+campo=titulo k=10 MAP=0.2629
+campo=ambos k=10 MAP=0.2317
+escolha campo=inicio k=5 MAP_dev=0.3858
+ajudou=q05 dAP=0.250 atrapalhou=q01 dAP=0.000
+top5_q05_antes=d1.48 d1.52 d1.44 d1.47 d1.56
+top5_q05_depois=d1.47 d1.48 d1.52 d1.44 d1.56
+titulos_q05=Porto de Santos
+MAP_teste antes=0.4870 depois=0.4592
+
+## CONSULTAS
+q01|importância econômica porto de santos|tokens=importanc econom port sant
+q03|codesp landlord port autoridade portuária|tokens=codesp landlord port autor portu
+q05|incêndio porto de santos açúcar ultracargo|tokens=incendi port sant acuc ultracarg
+q06|acesso ferroviário rodoviário porto santos|tokens=acess ferroviari rodoviari port sant
+q09|tipos de carga movimentação porto santos|tokens=tip carg movimentaca port sant
+q10|lei 8630 landlord port santos|tokens=lei 8630 landlord port sant
+q13|o que é porto organizado santos|tokens=port organiz sant
+q04|francisco de paula ribeiro porto santos|tokens=francisc paul ribeir port sant
+q07|dragagem calado estuário santos|tokens=dragag cal estuari sant
+q11|autoridade portuária santos museu meio ambiente|tokens=autor portu sant mus mei ambient
+q15|localização porto de santos guarujá cubatão|tokens=localizaca port sant guaruj cubata
+
+===== FIM =====

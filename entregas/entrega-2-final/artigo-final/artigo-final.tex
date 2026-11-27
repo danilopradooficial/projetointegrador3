@@ -1,0 +1,428 @@
+% ==========================================================
+% ARTIGO FINAL — Projeto Integrador III
+% Team Shannon · Motor de busca · Porto de Santos
+% R + knitr + abnTeX2 (layout alinhado ao modelo TAE)
+% ==========================================================
+% Compilar em entregas/entrega-2-final/artigo-final/:
+%   Rscript -e "knitr::knit2pdf('artigo-final.Rnw', bib_engine='bibtex')"
+% ==========================================================
+
+\documentclass[
+  article,
+  12pt,
+  oneside,
+  a4paper,
+  english,
+  brazil
+]{abntex2}\usepackage[]{graphicx}\usepackage[]{xcolor}
+% maxwidth is the original width if it is less than linewidth
+% otherwise use linewidth (to make sure the graphics do not exceed the margin)
+\makeatletter
+\def\maxwidth{ %
+  \ifdim\Gin@nat@width>\linewidth
+    \linewidth
+  \else
+    \Gin@nat@width
+  \fi
+}
+\makeatother
+
+\definecolor{fgcolor}{rgb}{0.345, 0.345, 0.345}
+\newcommand{\hlnum}[1]{\textcolor[rgb]{0.686,0.059,0.569}{#1}}%
+\newcommand{\hlsng}[1]{\textcolor[rgb]{0.192,0.494,0.8}{#1}}%
+\newcommand{\hlcom}[1]{\textcolor[rgb]{0.678,0.584,0.686}{\textit{#1}}}%
+\newcommand{\hlopt}[1]{\textcolor[rgb]{0,0,0}{#1}}%
+\newcommand{\hldef}[1]{\textcolor[rgb]{0.345,0.345,0.345}{#1}}%
+\newcommand{\hlkwa}[1]{\textcolor[rgb]{0.161,0.373,0.58}{\textbf{#1}}}%
+\newcommand{\hlkwb}[1]{\textcolor[rgb]{0.69,0.353,0.396}{#1}}%
+\newcommand{\hlkwc}[1]{\textcolor[rgb]{0.333,0.667,0.333}{#1}}%
+\newcommand{\hlkwd}[1]{\textcolor[rgb]{0.737,0.353,0.396}{\textbf{#1}}}%
+\let\hlipl\hlkwb
+
+\usepackage{framed}
+\makeatletter
+\newenvironment{kframe}{%
+ \def\at@end@of@kframe{}%
+ \ifinner\ifhmode%
+  \def\at@end@of@kframe{\end{minipage}}%
+  \begin{minipage}{\columnwidth}%
+ \fi\fi%
+ \def\FrameCommand##1{\hskip\@totalleftmargin \hskip-\fboxsep
+ \colorbox{shadecolor}{##1}\hskip-\fboxsep
+     % There is no \\@totalrightmargin, so:
+     \hskip-\linewidth \hskip-\@totalleftmargin \hskip\columnwidth}%
+ \MakeFramed {\advance\hsize-\width
+   \@totalleftmargin\z@ \linewidth\hsize
+   \@setminipage}}%
+ {\par\unskip\endMakeFramed%
+ \at@end@of@kframe}
+\makeatother
+
+\definecolor{shadecolor}{rgb}{.97, .97, .97}
+\definecolor{messagecolor}{rgb}{0, 0, 0}
+\definecolor{warningcolor}{rgb}{1, 0, 1}
+\definecolor{errorcolor}{rgb}{1, 0, 0}
+\newenvironment{knitrout}{}{} % an empty environment to be redefined in TeX
+
+\usepackage{amsmath}
+\usepackage{alltt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[alf]{abntex2cite}
+
+\hypersetup{hidelinks}
+
+% figuras geradas para a apresentacao (mesma pasta de entrega)
+\newcommand{\graf}[1]{../apresentacao-final/graficos/#1}
+
+\titulo{Retrieve \& rerank no Porto de Santos: Rocchio no topo e o motor híbrido}
+\tituloestrangeiro{}
+\autor{Equipe Shannon}
+\local{Santos-SP}
+\data{\today}
+
+\newcommand{\nomecurso}{Tecnologia em Ciência de Dados}
+\newcommand{\nomedisciplina}{Projeto Integrador III}
+\newcommand{\nomeprofessor}{Prof.\ Dr.\ João Paulo Ferreira de Mello}
+\newcommand{\repositorio}{projetointegrador3}
+\newcommand{\integrantes}{%
+  Adriane da Costa Santos -- RA 0051352511040 \\
+  Danilo Prado de Lima Silva -- RA 0051352521019 \\
+  Victória Cabral Quintério -- RA 0051352521033%
+}
+
+\makeatletter
+\hypersetup{pdftitle={\@title}, pdfauthor={\@author}, pdflang={pt-BR}}
+\makeatother
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\begin{document}
+
+
+
+\selectlanguage{brazil}
+\frenchspacing
+
+\begin{center}
+  {\Large\bfseries \imprimirtitulo\par}
+  \vspace{0.8em}
+  {\large \imprimirautor\par}
+  \vspace{0.6em}
+  \small
+  Fatec Baixada Santista -- Rubens Lara \\
+  \nomecurso{} \quad|\quad \nomedisciplina{} \\
+  \nomeprofessor{} \\[0.4em]
+  \integrantes \\[0.4em]
+  Repositório: \texttt{\repositorio} \quad|\quad \imprimirlocal, \imprimirdata
+\end{center}
+
+\begin{resumoumacoluna}
+Este artigo apresenta o motor de busca final da Equipe Shannon sobre o Porto de
+Santos: $122$ frases indexáveis ($d1.1$, $d2.1$, \ldots)
+extraídas de três páginas da Wikipédia em português
+\cite{wikipediaPorto,wikipediaAPS,wikipediaFPR}. Ao longo do Projeto Integrador
+III \cite{pi3mello2026} percorremos o funil clássico da recuperação de
+informação --- TF-IDF, BM25, julgamento humano, Rocchio, LSA/RRF e
+retrieve\,\&\,rerank \cite{manning2008,baeza1999}. O \textbf{tema de grupo} é o
+Rocchio como estágio~2 (pseudo-relevantes no topo, reordenação só do top-$k$):
+no nosso corpus ele não superou o híbrido no \emph{dev}
+(MAP $0{,}334$--$0{,}302$ contra $0{,}350$), e a escolha foi $k=0$ para esse
+sinal. O \textbf{motor final} mantém estágio~1 híbrido (RRF de BM25\,+\,LSA) e
+proximidade ordenada ($k=\text{5}$, janela $\text{3}$), com
+MAP de teste $0{,}487$ (sem rerank) e $0{,}459$ (com proximidade), relatados uma
+vez. O produto reproduzível está em \texttt{estrutura/codigos/build-final/}.
+
+\vspace{\onelineskip}
+\noindent\textbf{Palavras-chave}: recuperação de informação; Rocchio; retrieve and rerank; BM25; LSA; RRF; Porto de Santos; motor de busca.
+\end{resumoumacoluna}
+
+\textual
+
+% ==========================================================================
+\section{Introdução}
+% ==========================================================================
+
+Quem pesquisa a Baixada Santista precisa da \emph{frase certa}, não do artigo
+inteiro: onde fica o porto, quem o administra, quem foi Francisco de Paula
+Ribeiro. O Porto de Santos é o maior complexo da América Latina e eixo
+econômico da região \cite{unctad2024,notteboom2004}; um motor local que
+devolvesse trechos úteis seria ferramenta de estudo, reportagem e análise.
+
+O Projeto Integrador~III pede construir, aula a aula, um motor de busca em R
+\cite{pi3mello2026,rCore2024}, com unidade definida, gabarito humano e placar
+comparável \cite{manning2008,jarvelin2002}. A literatura clássica --- modelo
+vetorial, realimentação, fusão e reordenação do topo
+\cite{salton1989,rocchio1971,cormack2009,mitra2018} --- guia o funil da
+disciplina.
+
+O tema do grupo foi o \textbf{Rocchio no topo}: o estágio~1 julga (top-$m$
+viram $D_r$), a consulta é reformulada e só o top-$k$ é reordenado
+\cite{rocchio1971,xu1996}. Este artigo situa o tema no funil, registra o
+produto final --- híbrido\,+\,proximidade --- e discute por que o
+pseudo-feedback barato falhou no Porto enquanto a proximidade entrou no
+\texttt{config.R}.
+
+A Seção~2 descreve os dados e o julgamento; a Seção~3, a pergunta e os dois
+estágios; a Seção~4, o placar; a Seção~5, limites; a Seção~6 conclui.
+
+% ==========================================================================
+\section{Os dados}
+% ==========================================================================
+
+\subsection{Fonte, recorte e por que o Porto}
+
+A fonte são três páginas da Wikipédia em português (licença CC~BY-SA):
+\emph{Porto de Santos}, \emph{Autoridade Portuária de Santos} e
+\emph{Francisco de Paula Ribeiro}
+\cite{wikipediaPorto,wikipediaAPS,wikipediaFPR}. O recorte --- alinhado à
+ficha do projeto --- cobre lugar, gestão e fundação: três vozes sobre o mesmo
+complexo. Misturar dezenas de páginas diluiria o tema; ficar só no artigo
+``Porto'' deixaria de fora a autoridade portuária e a biografia do
+superintendente histórico.
+
+Assim como no projeto irmão de aprendizado estatístico sobre tempos de berço
+\cite{unctad2024}, o Porto de Santos não é um ponto genérico no mapa: é o
+quintal da Fatec Rubens Lara e um regime próprio de operação e narrativa.
+
+\subsection{Unidade de recuperação = frase}
+
+Devolver o artigo inteiro esconderia a resposta no meio do texto. Seguindo a
+prática de recuperação por passagem \cite{manning2008,nogueira2019}, a unidade
+indexável é a \textbf{frase pontuada}: quebra por \texttt{.}\,/\texttt{!}\,/
+\texttt{?} e, se a frase for longa, por ponto e vírgula
+(\texttt{01a-ler-frases.R}). Cada frase vira um documento; o motor devolve o
+trecho útil. A Figura~\ref{fig:exemplo} ilustra o efeito: a consulta de
+localização sobe a frase que cita Santos, Guarujá e Cubatão.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.70\linewidth]{\graf{07-exemplo-resposta.png}}
+\caption{Exemplo de resposta: a frase certa sobe ao topo do ranking.}
+\label{fig:exemplo}
+\end{figure}
+
+\subsection{IDs canônicos e a cara do corpus}
+
+Os IDs são gerados uma vez e nunca mudam: $dN.k$, com $N\in\{1,2,3\}$ o artigo
+e $k$ a ordem da frase. Sem endereço estável não há julgamento repetível nem
+MAP comparável \cite{buckley2004,voorhees2000}. O catálogo tem
+$122$ frases ($d1$: $88$; $d2$:
+$29$; $d3$: $5$), mediana de cerca de
+$26$ palavras (mín.\ $6$,
+máx.\ $76$) e cerca de $870$ stems em
+português após limpeza e stemmer \cite{porter1980}. A Figura~\ref{fig:corpus}
+mostra o desbalanceamento natural: o artigo do Porto concentra a maior parte
+das frases; a Figura~\ref{fig:ids} resume o mapa de endereços.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\linewidth]{\graf{01-corpus-por-artigo.png}}
+\caption{Distribuição das $122$ frases pelos três artigos wiki.}
+\label{fig:corpus}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\linewidth]{\graf{09-ids-canonicos.png}}
+\caption{Cada frase ganha um endereço fixo ($d1.k$, $d2.k$, $d3.k$).}
+\label{fig:ids}
+\end{figure}
+
+\subsection{Gabarito, pooling e split}
+
+Na Aula~05 o grupo julgou relevância ($0/1/2$) com \emph{pooling} e três
+juízes --- prática alinhada às coleções TREC \cite{voorhees2000,buckley2004}.
+Grau $\geq 2$ conta como relevante binário. Métricas principais: MAP e nDCG
+\cite{manning2008,jarvelin2002}. O split usado no \emph{dev} e no teste (sem
+coluna \texttt{conjunto} nas necessidades) é
+\texttt{q01,q03,q05,q06,q09,q10,q13} ($7$ consultas) e
+\texttt{q04,q07,q11,q15} ($4$ consultas). Sem esse
+gabarito, Rocchio e híbrido não teriam placar justo.
+
+% ==========================================================================
+\section{A pergunta e o modelo}
+% ==========================================================================
+
+\subsection{A pergunta}
+
+Dada uma consulta em português digitável, o motor deve devolver as frases
+mais úteis do corpus. A pergunta do tema~6 é mais estreita: \emph{o Rocchio
+como estágio~2 melhora o ranking do híbrido no nosso Porto?} Em outras
+palavras: pseudo-feedback barato no topo ajuda --- ou deriva a consulta
+\cite{rocchio1971,lavrenko2001,xu1996}?
+
+\subsection{O funil até o híbrido}
+
+O funil da disciplina percorre o modelo vetorial com TF-IDF
+\cite{sparck1972,salton1989}, BM25 \cite{robertson2009}, LSA
+\cite{deerwester1990} e a fusão por Reciprocal Rank Fusion --- RRF
+\cite{cormack2009}. No \emph{dev}, o híbrido RRF(BM25, LSA) com
+$\ell=\text{20}$ e $c=\text{60}$ passou o BM25
+(MAP $0{,}350$ contra $0{,}286$) e o LSA isolado ($0{,}318$). A
+Figura~\ref{fig:funil} resume o salto.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\linewidth]{\graf{02-funil-map.png}}
+\caption{MAP no desenvolvimento: BM25, LSA ($k=20$) e híbrido RRF.}
+\label{fig:funil}
+\end{figure}
+
+\subsection{Dois estágios: retrieve \& rerank}
+
+O pipeline clássico separa \emph{achar} de \emph{afinar}
+\cite{manning2008,mitra2018,nogueira2019}: o estágio~1 varre o corpus com um
+modelo barato; o estágio~2 relê só a cabeça do ranking com um sinal mais
+caro. No Porto, o estágio~1 é o híbrido; o estágio~2 --- no motor final ---
+é a proximidade ordenada no top-$\text{5}$. A Figura~\ref{fig:pipe}
+fixematiza a ideia.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\linewidth]{\graf{03-pipeline-dois-estagios.png}}
+\caption{Dois estágios: recuperar no corpus inteiro e reordenar só o topo.}
+\label{fig:pipe}
+\end{figure}
+
+\subsection{Tema de grupo: Rocchio no topo}
+
+Sem rótulo humano na hora da busca, os $m$ primeiros do estágio~1 viram
+$D_r$ (pseudo-relevantes). Com pesos clássicos $\alpha=1$, $\beta=0{,}75$ e
+$\gamma=0{,}15$ (ou $\gamma=0$ quando $D_{nr}$ está vazio)
+\cite{rocchio1971,manning2008}:
+\begin{equation}
+\vec q_m = \alpha\,\vec q_0
+  + \beta\,\frac{1}{|D_r|}\sum_{d \in D_r}\vec d
+  - \gamma\,\frac{1}{|D_{nr}|}\sum_{d \in D_{nr}}\vec d.
+\end{equation}
+O estágio~2 pontua só o top-$k$ por $\cos(\vec q_m, \vec d)$ e chama
+\texttt{reordenar}; a cauda permanece. Se o juiz do estágio~1 erra (grau~$1$
+no limiar~$2$), a consulta \emph{deriva} --- \emph{query drift}
+\cite{xu1996,lavrenko2001}. A Figura~\ref{fig:rocchio} mostra o placar: nenhum
+$m\in\{1,2,3\}$ bateu o híbrido limpo.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\linewidth]{\graf{04-rocchio-vs-hibrido.png}}
+\caption{MAP no \emph{dev}: Rocchio no topo ($m=1,2,3$) versus híbrido.}
+\label{fig:rocchio}
+\end{figure}
+
+\subsection{Motor final: proximidade ordenada}
+
+A proximidade ordenada (Aula~08) reordena o top-$\text{5}$ premiando
+pares de termos da consulta que aparecem perto na frase (janela
+$\text{3}$). É um ``brinquedo'' didático do rerank neural
+\cite{nogueira2019,mitra2018}: barato, explicável e, no nosso \emph{dev},
+melhor que o Rocchio (MAP $0{,}366$). Por isso entrou em \texttt{config.R};
+o protocolo da disciplina manda não retocar depois de ver o teste.
+
+% ==========================================================================
+\section{Resultados}
+% ==========================================================================
+
+A Tabela~\ref{tab:placar} resume o placar no \emph{dev} (escolha) e no teste
+(relato único). A Figura~\ref{fig:placar} destaca o contraste: a proximidade
+sobe no desenvolvimento e cai um fio no teste.
+
+\begin{table}[ht]
+\centering
+\caption{MAP no corpus Porto (limiar~2). Rocchio: $k=10$; proximidade: $k=5$, janela~$3$.}
+\label{tab:placar}
+\begin{tabular}{lcc}
+\toprule
+Método & MAP \emph{dev} & MAP teste \\
+\midrule
+BM25 (referência) & $0{,}286$ & $0{,}496$ \\
+LSA ($k=20$) & $0{,}318$ & --- \\
+Híbrido RRF (estágio~1) & $0{,}350$ & $0{,}487$ \\
++ Rocchio topo ($m=1$) & $0{,}334$ & --- \\
++ Rocchio topo ($m=2$) & $0{,}289$ & --- \\
++ Rocchio topo ($m=3$) & $0{,}302$ & --- \\
++ Proximidade ($k=5$, $w=3$) & $0{,}366$ & $0{,}459$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.58\linewidth]{\graf{06-placar-dev-teste.png}}
+\caption{Placar MAP: híbrido versus híbrido\,+\,proximidade no \emph{dev} e no teste.}
+\label{fig:placar}
+\end{figure}
+
+No tema~6, nenhum $m$ bateu o híbrido: a escolha foi \textbf{não} aplicar
+Rocchio ($k=0$ para esse sinal). Em q05 (incêndio/açúcar), o drift chegou a
+$\Delta\mathrm{AP}\approx-0,25$ --- o topo errado
+envenenou a expansão. A proximidade, por outro lado, ajudou em q13
+(\emph{porto organizado}: AP
+$0,421\!\to\!0,532$, sobe $d2.21$ e desce
+$d1.22$ ``greve'') e, no teste, em q15 (localização) caiu
+($0,810\!\to\!0,698$) quando pares lexicais
+\emph{porto}\,+\,\emph{santos} subiram sem localizar --- número relatado uma
+vez.
+
+O produto \texttt{build-final/} (Figura~\ref{fig:arq}) roda a mesma
+configuração ao vivo: \texttt{iniciar.bat}, \texttt{demo.R} e
+\texttt{buscar.R} leem \texttt{../config.R} e o corpus em
+\texttt{estrutura/corpus/}, em R com stemmer Snowball
+\cite{rCore2024,porter1980}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.68\linewidth]{\graf{08-arquitetura.png}}
+\caption{Arquitetura do repositório: corpus, códigos, \texttt{config.R} e demo.}
+\label{fig:arq}
+\end{figure}
+
+% ==========================================================================
+\section{Discussão}
+% ==========================================================================
+
+\textbf{Rocchio no topo é barato --- e limitado.} Só $k$ cossenos depois da
+reformulação; o estágio~1 limita o que o estágio~2 pode salvar
+\cite{rocchio1971,manning2008}. No Porto, frases curtas e vocabulário
+repetido (\emph{porto}, \emph{Santos}) amplificam termos laterais --- risco
+clássico de expansão local \cite{xu1996,lavrenko2001}.
+
+\textbf{Proximidade também erra.} Em q15 sobem pares lexicais sem localizar; o
+sinal é útil, não oráculo. No \emph{dev} compensou o bastante para entrar no
+motor; o protocolo de uma só olhada no teste preserva o placar
+\cite{buckley2004}.
+
+\textbf{Próximos passos e limites.} MMR \cite{carbonell1998} e Learning to Rank
+\cite{liu2009} podem combinar BM25, LSA, proximidade e Rocchio com pesos
+aprendidos. Limites atuais: corpus de $122$ frases; qrels de
+três juízes; split fixo; tema~6 sobre o híbrido já escolhido na Aula~07.
+
+% ==========================================================================
+\section{Conclusão}
+% ==========================================================================
+
+Construímos um motor de busca sobre o Porto de Santos com unidade frase e IDs
+$dN.k$, gabarito a três juízes e funil documentado de TF-IDF a
+retrieve\,\&\,rerank. O tema do grupo --- Rocchio no topo --- mostrou o teto
+do pseudo-feedback e o risco de \emph{query drift}; por isso não ficou no
+\texttt{config.R}. O motor final entrega híbrido\,+\,proximidade
+($k=\text{5}$, janela $\text{3}$), com demo em
+\texttt{estrutura/codigos/build-final/}, alinhada à ficha e às três perguntas
+de trabalho da Baixada.
+
+O caminho até esse número importa tanto quanto o algoritmo. Definir a frase
+como unidade, fixar endereços, julgar com pooling e escolher no \emph{dev}
+sem retocar o teste foram decisões que tornaram o placar honesto. Como próximo
+passo, Learning to Rank no lugar do brinquedo de proximidade pode afinar ainda
+mais o topo --- sem perder a rastreabilidade do repositório
+\texttt{\repositorio}.
+
+\clearpage
+\postextual
+\bibliography{referencias}
+
+\end{document}

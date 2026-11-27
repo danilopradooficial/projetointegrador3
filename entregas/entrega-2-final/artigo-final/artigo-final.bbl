@@ -1,0 +1,124 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Baeza-Yates e Ribeiro-Neto 1999]{baeza1999}
+\abntrefinfo{Baeza-Yates e Ribeiro-Neto}{BAEZA-YATES; RIBEIRO-NETO}{1999}
+{BAEZA-YATES, R.; RIBEIRO-NETO, B. \emph{Modern Information Retrieval}. Harlow: Addison-Wesley, 1999.}
+
+\bibitem[Buckley e Voorhees 2004]{buckley2004}
+\abntrefinfo{Buckley e Voorhees}{BUCKLEY; VOORHEES}{2004}
+{BUCKLEY, C.; VOORHEES, E.~M. Retrieval evaluation with incomplete information. In:  \emph{Proceedings of the 27th Annual International {ACM} {SIGIR} Conference}. [S.l.]: ACM, 2004. p. 25--32.}
+
+\bibitem[Carbonell e Goldstein 1998]{carbonell1998}
+\abntrefinfo{Carbonell e Goldstein}{CARBONELL; GOLDSTEIN}{1998}
+{CARBONELL, J.; GOLDSTEIN, J. The use of {MMR}, diversity-based reranking for reordering documents and producing summaries. In:  \emph{Proceedings of the 21st Annual International {ACM} {SIGIR} Conference}. [S.l.]: ACM, 1998. p. 335--336.}
+
+\bibitem[Cormack, Clarke e Buettcher 2009]{cormack2009}
+\abntrefinfo{Cormack, Clarke e Buettcher}{CORMACK; CLARKE; BUETTCHER}{2009}
+{CORMACK, G.~V.; CLARKE, C. L.~A.; BUETTCHER, S. Reciprocal rank fusion outperforms condorcet and individual rank learning methods. In:  \emph{Proceedings of the 32nd International {ACM} {SIGIR} Conference on Research and Development in Information Retrieval}. Boston: ACM, 2009. p. 758--759.}
+
+\bibitem[Deerwester et al. 1990]{deerwester1990}
+\abntrefinfo{Deerwester et al.}{DEERWESTER et al.}{1990}
+{DEERWESTER, S. et al. Indexing by latent semantic analysis.
+\emph{Journal of the American Society for Information Science}, v.~41, n.~6, p. 391--407, 1990.}
+
+\bibitem[J{\"a}rvelin e Kek{\"a}l{\"a}inen 2002]{jarvelin2002}
+\abntrefinfo{J{\"a}rvelin e Kek{\"a}l{\"a}inen}{J{\"A}RVELIN; KEK{\"A}L{\"A}INEN}{2002}
+{J{\"A}RVELIN, K.; KEK{\"A}L{\"A}INEN, J. Cumulated gain-based evaluation of {IR} techniques.
+\emph{ACM Transactions on Information Systems}, v.~20, n.~4, p. 422--446, 2002.}
+
+\bibitem[Jones 1972]{sparck1972}
+\abntrefinfo{Jones}{JONES}{1972}
+{JONES, K. S. A statistical interpretation of term specificity and its application in retrieval.
+\emph{Journal of Documentation}, v.~28, n.~1, p. 11--21, 1972.}
+
+\bibitem[Lavrenko e Croft 2001]{lavrenko2001}
+\abntrefinfo{Lavrenko e Croft}{LAVRENKO; CROFT}{2001}
+{LAVRENKO, V.; CROFT, W.~B. Relevance based language models. In:  \emph{Proceedings of the 24th Annual International {ACM} {SIGIR} Conference}. [S.l.]: ACM, 2001. p. 120--127.}
+
+\bibitem[Liu 2009]{liu2009}
+\abntrefinfo{Liu}{LIU}{2009}
+{LIU, T.-Y. \emph{Learning to Rank for Information Retrieval}. Berlin: Springer, 2009.}
+
+\bibitem[Manning, Raghavan e Sch{\"u}tze 2008]{manning2008}
+\abntrefinfo{Manning, Raghavan e Sch{\"u}tze}{MANNING; RAGHAVAN; SCH{\"U}TZE}{2008}
+{MANNING, C.~D.; RAGHAVAN, P.; SCH{\"U}TZE, H. \emph{Introduction to Information Retrieval}. Cambridge: Cambridge University Press, 2008.}
+
+\bibitem[Mello 2026]{pi3mello2026}
+\abntrefinfo{Mello}{MELLO}{2026}
+{MELLO, J. P. F.~d. \emph{Projeto Integrador {III} --- Motor de Busca (materiais de aula)}.
+[S.l.], 2026. Slides, guias de estudo e fichas de experimento.}
+
+\bibitem[Mitra e Craswell 2018]{mitra2018}
+\abntrefinfo{Mitra e Craswell}{MITRA; CRASWELL}{2018}
+{MITRA, B.; CRASWELL, N. An introduction to neural information retrieval. In:  \emph{Foundations and Trends in Information Retrieval}. [S.l.]: Now Publishers, 2018. v.~13, n.~1, p. 1--126.}
+
+\bibitem[Nogueira e Cho 2019]{nogueira2019}
+\abntrefinfo{Nogueira e Cho}{NOGUEIRA; CHO}{2019}
+{NOGUEIRA, R.; CHO, K. Passage re-ranking with {BERT}. In:  \emph{arXiv preprint arXiv:1901.04085}. [S.l.: s.n.], 2019.}
+
+\bibitem[Notteboom 2004]{notteboom2004}
+\abntrefinfo{Notteboom}{NOTTEBOOM}{2004}
+{NOTTEBOOM, T.~E. Container shipping and ports: an overview.
+\emph{Review of Network Economics}, v.~3, n.~2, p. 86--106, 2004.}
+
+\bibitem[Porter 1980]{porter1980}
+\abntrefinfo{Porter}{PORTER}{1980}
+{PORTER, M.~F. An algorithm for suffix stripping.
+\emph{Program}, v.~14, n.~3, p. 130--137, 1980.}
+
+\bibitem[{R CORE TEAM} 2024]{rCore2024}
+\abntrefinfo{{R CORE TEAM}}{{R CORE TEAM}}{2024}
+{{R CORE TEAM}. \emph{R: a language and environment for statistical computing}.
+Vienna, Austria, 2024. Dispon{\'\i}vel em: \url{https://www.R-project.org/}. Acesso em: 27 nov. 2026.}
+
+\bibitem[Robertson e Zaragoza 2009]{robertson2009}
+\abntrefinfo{Robertson e Zaragoza}{ROBERTSON; ZARAGOZA}{2009}
+{ROBERTSON, S.; ZARAGOZA, H. The probabilistic relevance framework: {BM25} and beyond.
+\emph{Foundations and Trends in Information Retrieval}, v.~3, n.~4, p. 333--389, 2009.}
+
+\bibitem[Rocchio 1971]{rocchio1971}
+\abntrefinfo{Rocchio}{ROCCHIO}{1971}
+{ROCCHIO, J.~J. Relevance feedback in information retrieval. In:  SALTON, G. (Ed.). \emph{The {SMART} Retrieval System: Experiments in Automatic Document Processing}. Englewood Cliffs: Prentice-Hall, 1971. p. 313--323.}
+
+\bibitem[Salton 1989]{salton1989}
+\abntrefinfo{Salton}{SALTON}{1989}
+{SALTON, G. \emph{Automatic Text Processing: The Transformation, Analysis, and Retrieval of Information by Computer}. Reading: Addison-Wesley, 1989.}
+
+\bibitem[{UNITED NATIONS CONFERENCE ON TRADE AND DEVELOPMENT} 2024]{unctad2024}
+\abntrefinfo{{UNITED NATIONS CONFERENCE ON TRADE AND DEVELOPMENT}}{{UNITED NATIONS CONFERENCE ON TRADE AND DEVELOPMENT}}{2024}
+{{UNITED NATIONS CONFERENCE ON TRADE AND DEVELOPMENT}. \emph{Review of maritime transport 2024}.
+Geneva, 2024. Dispon{\'\i}vel em: \url{https://unctad.org/publication/review-maritime-transport-2024}. Acesso em: 27 nov. 2026.}
+
+\bibitem[Voorhees 2000]{voorhees2000}
+\abntrefinfo{Voorhees}{VOORHEES}{2000}
+{VOORHEES, E.~M. Variations in relevance judgments and the measurement of retrieval effectiveness. In:  \emph{Information Processing \& Management}. [S.l.: s.n.], 2000. v.~36, n.~5, p. 697--716.}
+
+\bibitem[{WIKIP{\'E}DIA} 2025]{wikipediaAPS}
+\abntrefinfo{{WIKIP{\'E}DIA}}{{WIKIP{\'E}DIA}}{2025a}
+{{WIKIP{\'E}DIA}. \emph{Autoridade Portu{\'a}ria de Santos}. 2025. Wikip{\'e}dia, a enciclop{\'e}dia livre.
+Licen{\c{c}}a Creative Commons Attribution-ShareAlike.
+Dispon{\'\i}vel em: \url{https://pt.wikipedia.org/wiki/Autoridade\_Portu\%C3\%A1ria\_de\_Santos}. Acesso em: 27 nov. 2026.}
+
+\bibitem[{WIKIP{\'E}DIA} 2025]{wikipediaFPR}
+\abntrefinfo{{WIKIP{\'E}DIA}}{{WIKIP{\'E}DIA}}{2025b}
+{{WIKIP{\'E}DIA}. \emph{Francisco de Paula Ribeiro}. 2025. Wikip{\'e}dia, a enciclop{\'e}dia livre.
+Licen{\c{c}}a Creative Commons Attribution-ShareAlike.
+Dispon{\'\i}vel em: \url{https://pt.wikipedia.org/wiki/Francisco\_de\_Paula\_Ribeiro}. Acesso em: 27 nov. 2026.}
+
+\bibitem[{WIKIP{\'E}DIA} 2025]{wikipediaPorto}
+\abntrefinfo{{WIKIP{\'E}DIA}}{{WIKIP{\'E}DIA}}{2025c}
+{{WIKIP{\'E}DIA}. \emph{Porto de Santos}. 2025. Wikip{\'e}dia, a enciclop{\'e}dia livre.
+Licen{\c{c}}a Creative Commons Attribution-ShareAlike.
+Dispon{\'\i}vel em: \url{https://pt.wikipedia.org/wiki/Porto\_de\_Santos}. Acesso em: 27 nov. 2026.}
+
+\bibitem[Xu e Croft 1996]{xu1996}
+\abntrefinfo{Xu e Croft}{XU; CROFT}{1996}
+{XU, J.; CROFT, W.~B. Query expansion using local and global document analysis.
+\emph{Proceedings of the 19th Annual International {ACM} {SIGIR} Conference}, p. 4--11, 1996.}
+
+\end{thebibliography}

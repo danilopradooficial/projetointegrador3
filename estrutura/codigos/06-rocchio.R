@@ -332,7 +332,7 @@ for (cq in names(tarefa)) {
       score = round(unname(r[1:10]), 4))
   }
 }
-out_b <- file.path("05-julgamento", "csv", "06-rocchio-tarefa-corpus.csv")
+out_b <- file.path("csv", "06-rocchio-tarefa-corpus.csv")
 write.csv(do.call(rbind, saida_b), out_b, row.names = FALSE, fileEncoding = "UTF-8")
 cat("\nRankings (top-10) salvos em", out_b, "\n\n")
 
@@ -341,9 +341,9 @@ cat("\nRankings (top-10) salvos em", out_b, "\n\n")
 ## ============================================================
 cat("=== PARTE C — Rocchio e PRF no gabarito Team Shannon ===\n")
 
-qrels <- read.csv(file.path("05-julgamento", "csv", "05-qrels.csv"),
+qrels <- read.csv(file.path("csv", "05-qrels.csv"),
                   stringsAsFactors = FALSE, fileEncoding = "UTF-8")
-need <- read.csv(file.path("05-julgamento", "csv", "05-necessidades.csv"),
+need <- read.csv(file.path("csv", "05-necessidades.csv"),
                  stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 
 limiar <- 2L
@@ -413,7 +413,7 @@ com_fb <- tab[tab$Dr > 0 & !is.na(tab$AP_res_rocchio), ]
 cat(sprintf("Rocchio (usuário, residual): %d consultas com Dr > 0 | MAP base = %.3f -> Rocchio = %.3f\n",
             nrow(com_fb), mean(com_fb$AP_res_base), mean(com_fb$AP_res_rocchio)))
 
-out_csv <- file.path("05-julgamento", "csv", "06-rocchio-por-consulta.csv")
+out_csv <- file.path("csv", "06-rocchio-por-consulta.csv")
 write.csv(tab, out_csv, row.names = FALSE, fileEncoding = "UTF-8")
 cat("\nTabela salva em", out_csv, "\n")
 cat("Ressalva: poucas consultas e pool parcial — diferença não é significância (Aula 16).\n")

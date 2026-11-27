@@ -3,7 +3,7 @@
 # Atividade 01 · Parte A — unidade de recuperacao canônica
 # Team Shannon · PI III
 #
-# Pertence à 2ª entrega (01a). Reutilizado por 03, 04 e 05-julgamento/05b
+# Pertence à 2ª entrega (01a). Reutilizado por 03, 04 e 05b-montar-corpus.R
 # para que d1.1, d1.2, ... sejam os mesmos no motor inteiro.
 #
 # Regra:

@@ -165,8 +165,8 @@ ranquear_tfidf <- function(consulta) {
   sort(scores, decreasing = TRUE)
 }
 
-qrels_path <- file.path("05-julgamento", "csv", "05-qrels.csv")
-need_path <- file.path("05-julgamento", "csv", "05-necessidades.csv")
+qrels_path <- file.path("csv", "05-qrels.csv")
+need_path <- file.path("csv", "05-necessidades.csv")
 qrels <- read.csv(qrels_path, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 need <- read.csv(need_path, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 
@@ -236,7 +236,7 @@ cat("APs cos  :", paste(sprintf("%s=%.3f", names(aps_cos), aps_cos), collapse = 
 
 if (length(resumo_linhas)) {
   tab <- do.call(rbind, resumo_linhas)
-  out_csv <- file.path("05-julgamento", "csv", "05b-metricas-por-consulta.csv")
+  out_csv <- file.path("csv", "05b-metricas-por-consulta.csv")
   write.csv(tab, out_csv, row.names = FALSE, fileEncoding = "UTF-8")
   cat("\nTabela salva em", out_csv, "\n")
 }

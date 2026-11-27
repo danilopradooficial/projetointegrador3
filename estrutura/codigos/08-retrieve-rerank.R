@@ -290,9 +290,9 @@ cat("=== PARTE B - top-5 estagio1 x rerank (leitura) ===\n")
 
 # consulta de trabalho com R > 0 (localizacao)
 q_leitura <- "q15"
-need <- read.csv(file.path("05-julgamento", "csv", "05-necessidades.csv"),
+need <- read.csv(file.path("csv", "05-necessidades.csv"),
                  stringsAsFactors = FALSE, fileEncoding = "UTF-8")
-qrels <- read.csv(file.path("05-julgamento", "csv", "05-qrels.csv"),
+qrels <- read.csv(file.path("csv", "05-qrels.csv"),
                   stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 
 texto_leitura <- need$texto_consulta[need$consulta == q_leitura][[1]]
@@ -340,7 +340,7 @@ for (i in 1:5) {
     texto = trecho(rn[i], 120), stringsAsFactors = FALSE
   )
 }
-out_top <- file.path("05-julgamento", "csv", "08-rerank-top5.csv")
+out_top <- file.path("csv", "08-rerank-top5.csv")
 write.csv(do.call(rbind, linhas_top), out_top, row.names = FALSE, fileEncoding = "UTF-8")
 cat("Top-5 salvo em", out_top, "\n\n")
 
@@ -454,7 +454,7 @@ linhas_grade[[length(linhas_grade) + 1]] <- data.frame(
   conjunto = "teste", metodo = "rerank", k = k_esc, janela = j_esc, MAP = map1_te
 )
 
-out_grade <- file.path("05-julgamento", "csv", "08-rerank-map-grade.csv")
+out_grade <- file.path("csv", "08-rerank-map-grade.csv")
 write.csv(do.call(rbind, linhas_grade), out_grade, row.names = FALSE, fileEncoding = "UTF-8")
 cat("Grade salva em", out_grade, "\n")
 
@@ -484,7 +484,7 @@ for (conj in list(
   }
 }
 tab_q <- do.call(rbind, linhas_q)
-out_q <- file.path("05-julgamento", "csv", "08-rerank-por-consulta.csv")
+out_q <- file.path("csv", "08-rerank-por-consulta.csv")
 write.csv(tab_q, out_q, row.names = FALSE, fileEncoding = "UTF-8")
 cat("Por consulta salvo em", out_q, "\n")
 cat("\nTabela (escolha k=", k_esc, ", janela=", j_esc, "):\n", sep = "")
