@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.27)  27 NOV 2026 04:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.27)  27 NOV 2026 05:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -726,7 +726,7 @@ LaTeX Font Info:    Trying to load font information for T1+lmr on input line 105
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (./artigo-final.aux
 Package babel Info: 'brazil' activates 'portuges' shorthands.
-(babel)             Reported on input line 30.
+(babel)             Reported on input line 25.
 )
 \openout1 = `artigo-final.aux'.
 
@@ -800,73 +800,71 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 {c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <12> on input line 164.
-<../apresentacao-final/graficos/07-exemplo-resposta.png, id=81, 417.35925pt x 274.626pt>
+<../apresentacao-final/graficos/07-exemplo-resposta.png, id=62, 339.21732pt x 274.626pt>
 File: ../apresentacao-final/graficos/07-exemplo-resposta.png Graphic file (type png)
 <use ../apresentacao-final/graficos/07-exemplo-resposta.png>
-Package pdftex.def Info: ../apresentacao-final/graficos/07-exemplo-resposta.png  used on input line 205.
-(pdftex.def)             Requested size: 318.49861pt x 209.58115pt.
- [2{c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
-<../apresentacao-final/graficos/01-corpus-por-artigo.png, id=115, 402.00188pt x 312.11606pt>
+Package pdftex.def Info: ../apresentacao-final/graficos/07-exemplo-resposta.png  used on input line 204.
+(pdftex.def)             Requested size: 282.09778pt x 228.40047pt.
+<../apresentacao-final/graficos/01-corpus-por-artigo.png, id=69, 547.44525pt x 216.3583pt>
 File: ../apresentacao-final/graficos/01-corpus-por-artigo.png Graphic file (type png)
 <use ../apresentacao-final/graficos/01-corpus-por-artigo.png>
-Package pdftex.def Info: ../apresentacao-final/graficos/01-corpus-por-artigo.png  used on input line 225.
-(pdftex.def)             Requested size: 250.25139pt x 194.29576pt.
-<../apresentacao-final/graficos/09-ids-canonicos.png, id=116, 395.22656pt x 263.33382pt>
-File: ../apresentacao-final/graficos/09-ids-canonicos.png Graphic file (type png)
-<use ../apresentacao-final/graficos/09-ids-canonicos.png>
-Package pdftex.def Info: ../apresentacao-final/graficos/09-ids-canonicos.png  used on input line 232.
-(pdftex.def)             Requested size: 282.09778pt x 187.96078pt.
- [3 <../apresentacao-final/graficos/07-exemplo-resposta.png> <../apresentacao-final/graficos/01-corpus-por-artigo.png>]
-<../apresentacao-final/graficos/02-funil-map.png, id=155, 404.712pt x 298.56544pt>
+Package pdftex.def Info: ../apresentacao-final/graficos/01-corpus-por-artigo.png  used on input line 223.
+(pdftex.def)             Requested size: 227.5pt x 89.90916pt.
+ [2{c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}] [3 <../apresentacao-final/graficos/07-exemplo-resposta.png> <../apresentacao-final/graficos/01-corpus-por-artigo.png>]
+<../apresentacao-final/graficos/02-funil-map.png, id=122, 371.28712pt x 274.17432pt>
 File: ../apresentacao-final/graficos/02-funil-map.png Graphic file (type png)
 <use ../apresentacao-final/graficos/02-funil-map.png>
-Package pdftex.def Info: ../apresentacao-final/graficos/02-funil-map.png  used on input line 272.
-(pdftex.def)             Requested size: 250.25139pt x 184.61664pt.
- [4 <../apresentacao-final/graficos/09-ids-canonicos.png>]
-<../apresentacao-final/graficos/03-pipeline-dois-estagios.png, id=180, 417.35925pt x 266.04393pt>
+Package pdftex.def Info: ../apresentacao-final/graficos/02-funil-map.png  used on input line 263.
+(pdftex.def)             Requested size: 218.39806pt x 161.27615pt.
+<../apresentacao-final/graficos/03-pipeline-dois-estagios.png, id=128, 602.55113pt x 219.52013pt>
 File: ../apresentacao-final/graficos/03-pipeline-dois-estagios.png Graphic file (type png)
 <use ../apresentacao-final/graficos/03-pipeline-dois-estagios.png>
-Package pdftex.def Info: ../apresentacao-final/graficos/03-pipeline-dois-estagios.png  used on input line 288.
-(pdftex.def)             Requested size: 327.60056pt x 208.83276pt.
- [5{c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc} <../apresentacao-final/graficos/02-funil-map.png> <../apresentacao-final/graficos/03-pipeline-dois-estagios.png>]
-<../apresentacao-final/graficos/04-rocchio-vs-hibrido.png, id=203, 404.712pt x 312.56775pt>
+Package pdftex.def Info: ../apresentacao-final/graficos/03-pipeline-dois-estagios.png  used on input line 279.
+(pdftex.def)             Requested size: 295.74722pt x 107.74667pt.
+ [4 <../apresentacao-final/graficos/02-funil-map.png> <../apresentacao-final/graficos/03-pipeline-dois-estagios.png>]
+<../apresentacao-final/graficos/04-rocchio-vs-hibrido.png, id=152, 371.28712pt x 288.62831pt>
 File: ../apresentacao-final/graficos/04-rocchio-vs-hibrido.png Graphic file (type png)
 <use ../apresentacao-final/graficos/04-rocchio-vs-hibrido.png>
-Package pdftex.def Info: ../apresentacao-final/graficos/04-rocchio-vs-hibrido.png  used on input line 312.
-(pdftex.def)             Requested size: 250.25139pt x 193.27489pt.
-<../apresentacao-final/graficos/06-placar-dev-teste.png, id=210, 431.81325pt x 297.66206pt>
+Package pdftex.def Info: ../apresentacao-final/graficos/04-rocchio-vs-hibrido.png  used on input line 303.
+(pdftex.def)             Requested size: 218.39806pt x 169.77835pt.
+<../apresentacao-final/graficos/06-placar-dev-teste.png, id=157, 387.54788pt x 273.27094pt>
 File: ../apresentacao-final/graficos/06-placar-dev-teste.png Graphic file (type png)
 <use ../apresentacao-final/graficos/06-placar-dev-teste.png>
-Package pdftex.def Info: ../apresentacao-final/graficos/06-placar-dev-teste.png  used on input line 355.
-(pdftex.def)             Requested size: 263.90083pt x 181.92786pt.
-<../apresentacao-final/graficos/08-arquitetura.png, id=216, 417.35925pt x 275.07768pt>
+Package pdftex.def Info: ../apresentacao-final/graficos/06-placar-dev-teste.png  used on input line 346.
+(pdftex.def)             Requested size: 227.5pt x 160.41533pt.
+ [5{c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc} <../apresentacao-final/graficos/04-rocchio-vs-hibrido.png>]
+<../apresentacao-final/graficos/08-arquitetura.png, id=178, 602.55113pt x 228.55388pt>
 File: ../apresentacao-final/graficos/08-arquitetura.png Graphic file (type png)
 <use ../apresentacao-final/graficos/08-arquitetura.png>
-Package pdftex.def Info: ../apresentacao-final/graficos/08-arquitetura.png  used on input line 379.
-(pdftex.def)             Requested size: 309.39667pt x 203.92365pt.
- [6 <../apresentacao-final/graficos/04-rocchio-vs-hibrido.png>] [7 <../apresentacao-final/graficos/06-placar-dev-teste.png>] [8 <../apresentacao-final/graficos/08-arquitetura.png>] (./artigo-final.bbl
-bibitemlist
-[9
+Package pdftex.def Info: ../apresentacao-final/graficos/08-arquitetura.png  used on input line 370.
+(pdftex.def)             Requested size: 263.90083pt x 100.10017pt.
+ [6 <../apresentacao-final/graficos/06-placar-dev-teste.png> <../apresentacao-final/graficos/08-arquitetura.png>] [7
 
-]) [10] (./artigo-final.aux)
+] [8
+
+] (./artigo-final.bbl
+bibitemlist
+) [9
+
+] (./artigo-final.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 17269 strings out of 468840
- 282683 string characters out of 5448805
- 736819 words of memory out of 5000000
- 46224 multiletter control sequences out of 15000+600000
+ 17199 strings out of 468840
+ 281210 string characters out of 5448805
+ 733552 words of memory out of 5000000
+ 46168 multiletter control sequences out of 15000+600000
  690617 words of font info for 80 fonts, out of 8000000 for 9000
  38 hyphenation exceptions out of 8191
- 99i,11n,107p,572b,713s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,12n,107p,572b,651s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi12.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi6.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri12.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss12.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss17.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/Camila/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt12.pfb>
-Output written on artigo-final.pdf (10 pages, 602020 bytes).
+Output written on artigo-final.pdf (9 pages, 559803 bytes).
 PDF statistics:
- 434 PDF objects out of 1000 (max. 8388607)
- 364 compressed objects within 4 object streams
- 67 named destinations out of 1000 (max. 500000)
- 177 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 382 PDF objects out of 1000 (max. 8388607)
+ 315 compressed objects within 4 object streams
+ 53 named destinations out of 1000 (max. 500000)
+ 172 words of extra memory for PDF output out of 10000 (max. 10000000)
 

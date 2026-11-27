@@ -81,10 +81,11 @@ def txt(slide, l, t, w, h, lines, size=18, bold=False, color=CINZA, align=PP_ALI
 
 def headline(slide, title, subtitle=None):
     rect(slide, 0, 0, W, Inches(0.08), TEAL)
-    txt(slide, Inches(0.6), Inches(0.28), Inches(12), Inches(0.55), [title], size=28, bold=True, color=NAVY, after=0)
+    # largura menor à direita para não colidir com o badge da pessoa
+    txt(slide, Inches(0.6), Inches(0.22), Inches(9.5), Inches(0.6), [title], size=26, bold=True, color=NAVY, after=0)
     rect(slide, Inches(0.6), Inches(0.88), Inches(0.7), Inches(0.07), LARANJA)
     if subtitle:
-        txt(slide, Inches(0.6), Inches(1.05), Inches(12), Inches(0.4), [subtitle], size=14, color=AZUL, after=0)
+        txt(slide, Inches(0.6), Inches(1.02), Inches(12.0), Inches(0.42), [subtitle], size=15, color=AZUL, after=0)
 
 
 def footer(slide, n):
@@ -115,14 +116,14 @@ def card(slide, l, t, w, h, label, value, tip=""):
         txt(slide, l + Inches(0.3), t + Inches(1.2), w - Inches(0.45), Inches(0.7), [tip], size=13, color=CINZA, after=0)
 
 
-def takeaway(slide, text, top=Inches(5.95)):
-    round_rect(slide, Inches(0.5), top, Inches(12.3), Inches(0.8), SOFT)
+def takeaway(slide, text, top=Inches(5.85)):
+    round_rect(slide, Inches(0.5), top, Inches(12.3), Inches(0.9), SOFT)
     txt(
         slide,
         Inches(0.75),
-        top + Inches(0.18),
+        top + Inches(0.2),
         Inches(11.8),
-        Inches(0.5),
+        Inches(0.55),
         [f"Em uma frase: {text}"],
         size=15,
         bold=True,
@@ -131,18 +132,13 @@ def takeaway(slide, text, top=Inches(5.95)):
     )
 
 
-def story_bullets(slide, items, l=Inches(0.6), t=Inches(1.5), w=Inches(12), size=18, step=0.68):
+def story_bullets(slide, items, l=Inches(0.6), t=Inches(1.5), w=Inches(12), size=17, step=0.72):
     y = t
     for item in items:
-        round_rect(slide, l, y, Inches(0.16), Inches(0.16), LARANJA)
-        txt(slide, l + Inches(0.35), y - Inches(0.08), w - Inches(0.4), Inches(0.65), [item], size=size, color=CINZA, after=0)
+        round_rect(slide, l, y + Inches(0.08), Inches(0.16), Inches(0.16), LARANJA)
+        txt(slide, l + Inches(0.35), y, w - Inches(0.4), Inches(0.7), [item], size=size, color=CINZA, after=0)
         y += Inches(step)
     return y
-
-
-def foco_badge(slide, label="FOCO"):
-    round_rect(slide, Inches(10.4), Inches(0.25), Inches(2.4), Inches(0.45), LARANJA)
-    txt(slide, Inches(10.45), Inches(0.32), Inches(2.3), Inches(0.35), [label], size=14, bold=True, color=BRANCO, align=PP_ALIGN.CENTER, after=0)
 
 
 def person_badge(slide, nome):
@@ -151,9 +147,31 @@ def person_badge(slide, nome):
 
 
 def pic(slide, path: Path, l, t, w=None, h=None):
-    if path.exists():
-        return slide.shapes.add_picture(str(path), l, t, width=w, height=h)
-    return None
+    """Insere imagem preservando proporção (nunca achata).
+
+    Se w e h forem dados, a figura cabe DENTRO da caixa sem distorcer
+    e é centralizada nesse retângulo.
+    """
+    if not path.exists():
+        return None
+    from PIL import Image
+
+    iw, ih = Image.open(path).size
+    aspect = iw / float(ih)
+    if w is not None and h is not None:
+        box_a = w / float(h)
+        if aspect >= box_a:
+            nh = w / aspect
+            top = t + (h - nh) / 2
+            return slide.shapes.add_picture(str(path), l, top, width=w, height=nh)
+        nw = h * aspect
+        left = l + (w - nw) / 2
+        return slide.shapes.add_picture(str(path), left, t, width=nw, height=h)
+    if w is not None:
+        return slide.shapes.add_picture(str(path), l, t, width=w, height=w / aspect)
+    if h is not None:
+        return slide.shapes.add_picture(str(path), l, t, width=h * aspect, height=h)
+    return slide.shapes.add_picture(str(path), l, t)
 
 
 def build():
@@ -239,7 +257,7 @@ def build():
     headline(s, "O que vamos contar hoje", "Três atos: material → técnicas → produto")
     passos = [
         ("01", "Adriane", "De onde vêm as respostas", "Porto, frases, endereços e julgamento"),
-        ("02", "Victória", "Como o motor aprendeu a ranquear", "Funil, dois estágios e o FOCO Rocchio"),
+        ("02", "Victória", "Como o motor aprendeu a ranquear", "Funil, dois estágios e o Rocchio no topo"),
         ("03", "Danilo", "O que entregamos de verdade", "Arquitetura, placar, demo em um clique"),
     ]
     for i, (num, quem, tit, desc) in enumerate(passos):
@@ -265,7 +283,7 @@ def build():
         "Três páginas: o porto, quem administra e o fundador.",
         "Quem pergunta: aluno, jornalista, analista…",
     ]
-    story_bullets(s, left, l=Inches(0.5), t=Inches(1.4), w=Inches(6.3), size=15, step=0.7)
+    story_bullets(s, left, l=Inches(0.5), t=Inches(1.5), w=Inches(6.3), size=16, step=0.78)
     # tres cards visuais a direita
     for i, (tit, sub, cor) in enumerate(
         [
@@ -274,11 +292,11 @@ def build():
             ("Fundador", "Francisco de Paula Ribeiro", TEAL),
         ]
     ):
-        y = Inches(1.4) + i * Inches(1.25)
-        round_rect(s, Inches(7.1), y, Inches(5.5), Inches(1.1), BRANCO)
-        rect(s, Inches(7.1), y, Inches(0.18), Inches(1.1), cor)
-        txt(s, Inches(7.5), y + Inches(0.2), Inches(4.8), Inches(0.35), [tit], size=18, bold=True, color=NAVY, after=0)
-        txt(s, Inches(7.5), y + Inches(0.55), Inches(4.8), Inches(0.35), [sub], size=14, color=CINZA, after=0)
+        y = Inches(1.5) + i * Inches(1.2)
+        round_rect(s, Inches(7.1), y, Inches(5.5), Inches(1.05), BRANCO)
+        rect(s, Inches(7.1), y, Inches(0.18), Inches(1.05), cor)
+        txt(s, Inches(7.5), y + Inches(0.18), Inches(4.8), Inches(0.38), [tit], size=18, bold=True, color=NAVY, after=0)
+        txt(s, Inches(7.5), y + Inches(0.55), Inches(4.8), Inches(0.38), [sub], size=14, color=CINZA, after=0)
     takeaway(s, "Queremos a frase certa — não o artigo inteiro.")
     footer(s, 4)
 
@@ -293,8 +311,8 @@ def build():
         "O motor devolve o trecho útil, não um bloco enorme.",
         "A mesma regra vale do começo ao motor final.",
     ]
-    story_bullets(s, left, l=Inches(0.5), t=Inches(1.35), w=Inches(6.3), size=15, step=0.7)
-    pic(s, GRAF / "07-exemplo-resposta.png", Inches(6.9), Inches(1.25), w=Inches(5.9))
+    story_bullets(s, left, l=Inches(0.5), t=Inches(1.5), w=Inches(6.3), size=16, step=0.78)
+    pic(s, GRAF / "07-exemplo-resposta.png", Inches(6.9), Inches(1.45), w=Inches(5.8), h=Inches(4.1))
     takeaway(s, "Recuperar frase = recuperar resposta.")
     footer(s, 5)
 
@@ -308,8 +326,8 @@ def build():
         "O número depois do ponto é a ordem da frase.",
         "Esse ID nunca muda: rankings e gabarito falam a mesma língua.",
     ]
-    story_bullets(s, left, l=Inches(0.5), t=Inches(1.4), w=Inches(6.2), size=15, step=0.75)
-    pic(s, GRAF / "09-ids-canonicos.png", Inches(6.85), Inches(1.3), w=Inches(5.9))
+    story_bullets(s, left, l=Inches(0.5), t=Inches(1.5), w=Inches(6.2), size=16, step=0.85)
+    pic(s, GRAF / "09-ids-canonicos.png", Inches(6.9), Inches(1.45), w=Inches(5.8), h=Inches(4.1))
     takeaway(s, "Sem endereço fixo, não dá para medir quem acertou.")
     footer(s, 6)
 
@@ -318,10 +336,11 @@ def build():
     bg(s)
     headline(s, "A cara do corpus", "122 frases: pequeno o bastante para julgar, grande o bastante para comparar")
     person_badge(s, "Adriane")
-    card(s, Inches(0.5), Inches(1.35), Inches(3.9), Inches(1.9), "Frases", "122", "índice completo")
-    card(s, Inches(4.65), Inches(1.35), Inches(3.9), Inches(1.9), "Tamanho típico", "~26", "palavras por frase")
-    card(s, Inches(8.8), Inches(1.35), Inches(3.9), Inches(1.9), "Vocabulário", "~870", "raízes em português")
-    pic(s, GRAF / "01-corpus-por-artigo.png", Inches(3.2), Inches(3.4), w=Inches(6.8), h=Inches(2.4))
+    card(s, Inches(0.5), Inches(1.4), Inches(3.9), Inches(1.85), "Frases", "122", "índice completo")
+    card(s, Inches(4.65), Inches(1.4), Inches(3.9), Inches(1.85), "Tamanho típico", "~26", "palavras por frase")
+    card(s, Inches(8.8), Inches(1.4), Inches(3.9), Inches(1.85), "Vocabulário", "~870", "raízes em português")
+    # caixa larga sob os cards — pic() mantém proporção
+    pic(s, GRAF / "01-corpus-por-artigo.png", Inches(1.4), Inches(3.45), w=Inches(10.5), h=Inches(2.2))
     footer(s, 7)
 
     # ========== 8 JULGAMENTO ==========
@@ -337,9 +356,9 @@ def build():
             "Só o grau máximo conta como “acertou” no placar.",
             "Sem esse gabarito, qualquer técnica vira opinião.",
         ],
-        t=Inches(1.45),
-        size=16,
-        step=0.72,
+        t=Inches(1.5),
+        size=17,
+        step=0.8,
     )
     takeaway(s, "Corpus + julgamento humano = base honesta para todas as técnicas.")
     footer(s, 8)
@@ -355,8 +374,8 @@ def build():
         "LSA: captura sinônimos e temas próximos.",
         "Híbrido: junta o melhor dos dois mundos.",
     ]
-    story_bullets(s, left, l=Inches(0.5), t=Inches(1.35), w=Inches(6.2), size=15, step=0.7)
-    pic(s, GRAF / "02-funil-map.png", Inches(6.9), Inches(1.25), w=Inches(5.9))
+    story_bullets(s, left, l=Inches(0.5), t=Inches(1.5), w=Inches(6.2), size=16, step=0.78)
+    pic(s, GRAF / "02-funil-map.png", Inches(6.9), Inches(1.45), w=Inches(5.8), h=Inches(4.1))
     takeaway(s, "O híbrido venceu no desenvolvimento: foi a escolha do estágio 1.")
     footer(s, 9)
 
@@ -365,24 +384,22 @@ def build():
     bg(s)
     headline(s, "Dois passos, como na vida real", "Primeiro achar candidatos; depois afinar só o topo")
     person_badge(s, "Victória")
-    pic(s, GRAF / "03-pipeline-dois-estagios.png", Inches(0.6), Inches(1.35), w=Inches(12.1), h=Inches(4.3))
+    pic(s, GRAF / "03-pipeline-dois-estagios.png", Inches(0.6), Inches(1.5), w=Inches(12.1), h=Inches(4.0))
     takeaway(s, "Barato no corpus todo; cuidado especial só nas 5 primeiras frases.")
     footer(s, 10)
 
-    # ========== 11 ROCCHIO FOCO ==========
+    # ========== 11 ROCCHIO ==========
     s = blank(prs)
     bg(s)
-    headline(s, "E se a gente “melhorasse” a pergunta?", "FOCO: Rocchio reescreve a consulta com o que veio no topo")
-    round_rect(s, Inches(8.0), Inches(0.25), Inches(2.2), Inches(0.45), NAVY)
-    txt(s, Inches(8.05), Inches(0.32), Inches(2.1), Inches(0.35), ["Victória"], size=14, bold=True, color=BRANCO, align=PP_ALIGN.CENTER, after=0)
-    foco_badge(s)
+    headline(s, "E se a gente “melhorasse” a pergunta?", "Rocchio reescreve a consulta com o que veio no topo")
+    person_badge(s, "Victória")
     left = [
         "Ideia: puxar a pergunta na direção das frases que já parecem boas.",
         "Barato: usa só o topo, sem varrer tudo de novo.",
         "Risco: se o topo estiver errado, a pergunta deriva.",
     ]
-    story_bullets(s, left, l=Inches(0.5), t=Inches(1.4), w=Inches(6.2), size=15, step=0.75)
-    pic(s, GRAF / "04-rocchio-vs-hibrido.png", Inches(6.9), Inches(1.25), w=Inches(5.9))
+    story_bullets(s, left, l=Inches(0.5), t=Inches(1.5), w=Inches(6.2), size=16, step=0.78)
+    pic(s, GRAF / "04-rocchio-vs-hibrido.png", Inches(6.9), Inches(1.45), w=Inches(5.8), h=Inches(4.1))
     takeaway(s, "No Porto, Rocchio no topo perdeu para o híbrido limpo.")
     footer(s, 11)
 
@@ -390,39 +407,35 @@ def build():
     s = blank(prs)
     bg(s)
     headline(s, "Quando o topo mente", "Query drift: a consulta vai para o lado errado")
-    round_rect(s, Inches(8.0), Inches(0.25), Inches(2.2), Inches(0.45), NAVY)
-    txt(s, Inches(8.05), Inches(0.32), Inches(2.1), Inches(0.35), ["Victória"], size=14, bold=True, color=BRANCO, align=PP_ALIGN.CENTER, after=0)
-    foco_badge(s)
+    person_badge(s, "Victória")
     left = [
         "Termos ruins do topo entram na nova pergunta.",
         "No caso q05, a qualidade caiu cerca de 0,25.",
         "Expandir sem juízo humano é rápido — e perigoso.",
         "Decisão: no motor final, Rocchio fica de fora.",
     ]
-    story_bullets(s, left, l=Inches(0.5), t=Inches(1.35), w=Inches(6.2), size=15, step=0.7)
-    pic(s, GRAF / "05-query-drift.png", Inches(6.9), Inches(1.25), w=Inches(5.9))
+    story_bullets(s, left, l=Inches(0.5), t=Inches(1.5), w=Inches(6.2), size=16, step=0.75)
+    pic(s, GRAF / "05-query-drift.png", Inches(6.9), Inches(1.45), w=Inches(5.8), h=Inches(4.1))
     takeaway(s, "Aprendemos mais com o que falhou do que com o que acertou.")
     footer(s, 12)
 
     # ========== 13 PROXIMIDADE ==========
     s = blank(prs)
     bg(s)
-    headline(s, "O que colocamos no segundo estágio", "Proximidade: as palavras da pergunta perto umas das outras")
-    round_rect(s, Inches(8.0), Inches(0.25), Inches(2.2), Inches(0.45), NAVY)
-    txt(s, Inches(8.05), Inches(0.32), Inches(2.1), Inches(0.35), ["Victória"], size=14, bold=True, color=BRANCO, align=PP_ALIGN.CENTER, after=0)
-    foco_badge(s)
-    card(s, Inches(0.5), Inches(1.4), Inches(3.9), Inches(2.0), "Olhamos só", "top-5", "cabeça do ranking")
-    card(s, Inches(4.65), Inches(1.4), Inches(3.9), Inches(2.0), "Janela", "3", "palavras próximas na frase")
-    card(s, Inches(8.8), Inches(1.4), Inches(3.9), Inches(2.0), "MAP no dev", "0,366", "melhor que Rocchio")
+    headline(s, "O que colocamos no segundo estágio", "Proximidade: palavras da pergunta perto umas das outras")
+    person_badge(s, "Victória")
+    card(s, Inches(0.5), Inches(1.5), Inches(3.9), Inches(2.15), "Olhamos só", "top-5", "cabeça do ranking")
+    card(s, Inches(4.65), Inches(1.5), Inches(3.9), Inches(2.15), "Janela", "3", "palavras próximas na frase")
+    card(s, Inches(8.8), Inches(1.5), Inches(3.9), Inches(2.15), "MAP no dev", "0,366", "melhor que Rocchio")
     story_bullets(
         s,
         [
             "Frase em que “porto” e “santos” aparecem juntos sobe.",
             "É um brinquedo didático do rerank — barato e explicável.",
         ],
-        t=Inches(3.7),
+        t=Inches(3.9),
         size=16,
-        step=0.6,
+        step=0.7,
     )
     takeaway(s, "Proximidade ganhou do Rocchio no mesmo estágio 1.")
     footer(s, 13)
@@ -432,7 +445,7 @@ def build():
     bg(s)
     headline(s, "Onde mora o motor", "Uma pasta, uma configuração, uma demo")
     person_badge(s, "Danilo")
-    pic(s, GRAF / "08-arquitetura.png", Inches(0.55), Inches(1.25), w=Inches(12.2), h=Inches(4.5))
+    pic(s, GRAF / "08-arquitetura.png", Inches(0.6), Inches(1.5), w=Inches(12.1), h=Inches(4.0))
     takeaway(s, "O que a demo roda é o mesmo motor medido no placar.")
     footer(s, 14)
 
@@ -460,7 +473,7 @@ def build():
     # ========== 16 PLACAR ==========
     s = blank(prs)
     bg(s)
-    headline(s, "O placar completo", "Sobe no desenvolvimento · cai um pouco no teste — e isso também conta")
+    headline(s, "O placar completo", "Sobe no desenvolvimento · cai um pouco no teste")
     person_badge(s, "Danilo")
     left = [
         "No treino interno: proximidade ajuda (0,350 → 0,366).",
@@ -468,8 +481,8 @@ def build():
         "Exemplo bom: “porto organizado” sobe com a proximidade.",
         "Exemplo duro: localização sofre quando sobem frases genéricas.",
     ]
-    story_bullets(s, left, l=Inches(0.5), t=Inches(1.35), w=Inches(6.2), size=14, step=0.7)
-    pic(s, GRAF / "06-placar-dev-teste.png", Inches(6.85), Inches(1.25), w=Inches(5.95))
+    story_bullets(s, left, l=Inches(0.5), t=Inches(1.5), w=Inches(6.2), size=15, step=0.78)
+    pic(s, GRAF / "06-placar-dev-teste.png", Inches(6.9), Inches(1.45), w=Inches(5.8), h=Inches(4.1))
     takeaway(s, "Honestidade do protocolo: uma escolha, um relato.")
     footer(s, 16)
 
